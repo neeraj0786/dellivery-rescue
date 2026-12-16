@@ -1,0 +1,4 @@
+:root{--bg:#f4f5f1;--ink:#1f2522;--mut:#5d6762;--line:#d9ddd8;--brand:#e85d1c;--ok:#1f7a4d;--warn:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans","Noto Sans Devanagari","Noto Sans Tamil",system-ui,sans-serif}
+a{color:var(--brand)}button,input,select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px}button{background:var(--ink);color:#fff;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:1px}.muted{color:var(--mut);font-size:13px}

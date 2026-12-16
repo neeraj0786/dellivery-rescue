@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dellivery chat</title>
+<style>*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Noto Sans","Noto Sans Devanagari","Noto Sans Tamil",system-ui,sans-serif;background:#e8e2d8;height:100vh;display:flex;flex-direction:column}
+header{background:#1f5c4a;color:#fff;padding:12px 16px}header b{display:block}header span{font-size:12px;opacity:.85}
+#log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px;max-width:720px;width:100%;margin:0 auto}
+.m{max-width:80%;padding:7px 10px;border-radius:8px;white-space:pre-wrap;box-shadow:0 1px 0 rgba(0,0,0,.08)}.agent,.ops{background:#fff;align-self:flex-start}.customer{background:#d6f5c3;align-self:flex-end}
+.m small{display:block;font-size:11px;color:#6b726e;text-align:right}form{display:flex;gap:8px;padding:10px;background:#f4f1ec;max-width:720px;width:100%;margin:0 auto}
+input{flex:1;padding:10px 12px;border:0;border-radius:20px;font:inherit}button{border:0;border-radius:20px;background:#1f5c4a;color:#fff;padding:0 16px;font:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #e85d1c}</style></head><body>
+<header><b>Dellivery</b><span id="sub">Delivery support</span></header><div id="log" aria-live="polite"></div>
+<form id="f"><input id="t" autocomplete="off" placeholder="Type a message" aria-label="Message"><button>Send</button></form>
+<script>const tok=location.pathname.split('/').pop();const log=document.getElementById('log');let n=0;
+const render=(d)=>{sub.textContent=d.brand+' order '+d.awb;if(d.messages.length===n)return;n=d.messages.length;log.innerHTML='';for(const m of d.messages){const e=document.createElement('div');e.className='m '+m.sender;e.textContent=m.text;const s=document.createElement('small');s.textContent=new Date(m.at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});e.appendChild(s);log.appendChild(e)}log.scrollTop=1e9};
+const load=()=>fetch('/api/chat/'+tok).then(r=>r.json()).then(render);load();setInterval(load,4000);
+f.onsubmit=async(e)=>{e.preventDefault();const v=t.value.trim();if(!v)return;t.value='';const r=await fetch('/api/chat/'+tok,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:v})});render(await r.json())};</script></body></html>

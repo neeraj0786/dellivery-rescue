@@ -1,0 +1,11 @@
+process.env.DATA_DIR = require('node:os').tmpdir();
+const test = require('node:test');
+const assert = require('node:assert');
+const { STOP, YES, NO, detectLang } = require('../lib/agent');
+const { maskForModel } = require('../lib/llm');
+const { t } = require('../lib/i18n');
+test('STOP in any form opts out', () => { for (const s of ['STOP', 'stop', 'Stop messages please', 'stop bhejna band karo', 'messages band karo', 'रोको']) assert.ok(STOP.test(s), s); assert.ok(!STOP.test('Please deliver tomorrow')); });
+test('yes and no in four languages', () => { for (const s of ['yes', 'Haan sahi hai', 'हाँ, सही है', 'ஆம், சரி']) assert.ok(YES.test(s), s); for (const s of ['no', 'nahi', 'नहीं', 'இல்லை']) assert.ok(NO.test(s), s); assert.ok(!YES.test('hand it over')); });
+test('language detection', () => { assert.strictEqual(detectLang('நாளை வாருங்கள்', 'en'), 'ta'); assert.strictEqual(detectLang('कल आइए', 'en'), 'hi'); assert.strictEqual(detectLang('kal shaam ko bhej do', 'en'), 'hinglish'); assert.strictEqual(detectLang('please come tomorrow evening', 'hi'), 'en'); });
+test('phone, email and name never reach the model', () => { const m = maskForModel('I am Ravi Kumar, call 9876543210 or mail ravi@x.in', 'Ravi Kumar'); assert.doesNotMatch(m, /9876543210|ravi@x\.in|Ravi|Kumar/i); });
+test('no template promises a refund or discount', () => { const { M } = require('../lib/i18n'); for (const [k, v] of Object.entries(M)) for (const s of Object.values(v)) assert.doesNotMatch(s, /\b(we will|will get|get a) (refund|discount)/i, k); assert.match(t('no_discount', 'en'), /cannot offer/); });

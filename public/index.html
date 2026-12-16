@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dellivery NDR rescue</title><style>@import url(/s.css);</style>
+<style>body{max-width:760px;margin:0 auto;padding:24px 16px}h1{font-size:26px}code{background:#e9ebe7;padding:1px 5px;border-radius:4px}</style></head><body>
+<h1>Dellivery NDR rescue</h1>
+<p>When a cash-on-delivery attempt fails, this service messages the customer in their language (English, Hindi, Hinglish or Tamil), fixes what can be fixed (new slot, corrected address, online payment) and writes the result back to the TMS.</p>
+<ul><li><a href="/ops">Ops console</a> (ops key is in the README)</li><li>Customer chat: every conversation has its own link, shown in the ops console</li><li>Code and docs: <a href="https://github.com/neeraj0786/dellivery-rescue">github.com/neeraj0786/dellivery-rescue</a></li></ul>
+<p class="muted">Test hooks: <code>POST /api/eval/conversations {"awb","tms_api_key"}</code>, then <code>POST /api/eval/conversations/{id}/messages {"text"}</code>.</p></body></html>

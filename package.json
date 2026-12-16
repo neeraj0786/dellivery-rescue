@@ -1,0 +1,3 @@
+{ "name": "dellivery-rescue", "version": "1.0.0", "private": true, "description": "NDR rescue on chat for Dellivery: TMS integration, multilingual agent, write-back, ops console",
+  "scripts": { "start": "node --disable-warning=ExperimentalWarning server.js", "test": "node --test test/*.test.js", "eval": "node --disable-warning=ExperimentalWarning eval/run_eval.js" },
+  "engines": { "node": ">=22" }, "dependencies": { "@aws-sdk/client-bedrock-runtime": "^3.1191.0" } }
